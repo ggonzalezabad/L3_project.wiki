@@ -19,6 +19,9 @@ Repeat 3 last lines till all grids are detailed.
 3. Allocate L3 output file variables. **Done!!!**  
     We need to discuss if we are loosing some flexibility by having 3 output data types, integer*4, real*4 and real*8. We may need to include SELECT CASE statements in too many locations. Discuss with Chris!!!!  
 New TYPE defined in SAO_L3_type_mod: OUTPUT_L3_TYPE; new variables defined in SAO_L3_variables_mod: L3_output_L2 and L3_output_CTM.
-
+4. HDF5 generic reader. **Done!!!**
+    I believe it is flexible enough. It can take up to 4D variables. If needed we can increase that feature to 5D. All the variables are transformed to REAL*4 which I believe should be enough if we use the correct normalization factors. I'm using REAL*4 since I'm anticipating problems with memory for really big chunks of data. Another question we should discuss is the fact that I use the knowledge of the dimension being 4 to format the data I read in. Still not explored is the question of reordering dimensions.
+4. Filtering options. ***Work in progress!!!**
+    If you look in to the main program you will see quite a mess that does the following. It creates a logical variables for each filter line giving it .TRUE. or .FALSE. values in function of the selections made in the input file. It all uses indices to identify variables. We can move that piece of code to a module and maybe create something more flexible using a INTERFACE approach but I will like to discuss it with you before keep working on it.
 # Chris tasks
 Hi Chris I'm using only INTEGER*4 data types for the whole program. I may need to add some flexibility to deal with the HDF5 but for now I what to keep the program using only CHARACTER, INTEGER*4, REAL*4 and REAL*8
